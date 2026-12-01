@@ -1,0 +1,16 @@
+[Unit]
+Description=DeepSearch Rust private engine
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/deepsearch serve
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target

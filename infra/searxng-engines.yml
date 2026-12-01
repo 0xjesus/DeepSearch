@@ -1,0 +1,56 @@
+# Merge these sections into the private SearXNG configuration
+# (your settings.yml). No server secrets here.
+#
+# Deployed on 2026-11-03 with SearXNG master cccbc9e1 (2026.11.2) plus
+# searxng-patches/duckduckgo-suspend-on-captcha.patch. A burst of 20 web and
+# 6 news queries, 3 s apart, returned results for every query: Brave and
+# Mojeek throttle after about ten queries and rest, while DuckDuckGo, DuckDuckGo
+# web and Bing cover the gap.
+#
+# Left out, because they failed on this IP on 2026-11-03: yep (HTTP error),
+# qwant and startpage (CAPTCHA), naver (domain-only URLs), seznam, google.
+# qwant news references the qwant network; keep its disabled parent.
+use_default_settings:
+  engines:
+    keep_only:
+      - bing
+      - brave
+      - duckduckgo
+      - duckduckgo web
+      - mojeek
+      - duckduckgo news
+      - bing news
+      - qwant
+      - qwant news
+      - brave.news
+search:
+  # An engine that answers with a CAPTCHA, 429 or access denied rests for this
+  # long instead of being asked again on every search.
+  suspended_times:
+    SearxEngineAccessDenied: 600
+    SearxEngineCaptcha: 3600
+    SearxEngineTooManyRequests: 600
+    cf_SearxEngineCaptcha: 1296000
+    cf_SearxEngineAccessDenied: 86400
+    recaptcha_SearxEngineCaptcha: 604800
+engines:
+  - {name: bing, disabled: false}
+  - {name: brave, disabled: false}
+  - {name: duckduckgo, disabled: false}
+  - {name: duckduckgo web, disabled: false}
+  # Upstream ships Mojeek inactive because each request solves a proof-of-work.
+  - {name: mojeek, disabled: false, inactive: false}
+  - {name: duckduckgo news, disabled: false}
+  - {name: bing news, disabled: false}
+  - {name: qwant, disabled: true}
+  - {name: qwant news, disabled: false}
+  - {name: brave.news, disabled: false}
+  # Fallback lane over Tor (user service tor-searx, SOCKS 127.0.0.1:9050): a
+  # different exit IP when the home IP is blocked. DeepSearch asks for the
+  # "tor" and "tor_news" categories only after SearXNG from home found nothing,
+  # so normal searches never wait on Tor. Over Tor on 2026-11-03 only DDG and
+  # DDG web answered 3/3; Brave 429, Bing empty, Mojeek timeout, DDG news
+  # parse error.
+  - {name: duckduckgo tor, engine: duckduckgo, shortcut: ddgt, categories: [tor], timeout: 12.0, proxies: {"all://": "socks5h://127.0.0.1:9050"}}
+  - {name: duckduckgo web tor, engine: duckduckgo_web, shortcut: ddgwt, categories: [tor], timeout: 12.0, proxies: {"all://": "socks5h://127.0.0.1:9050"}}
+  - {name: bing news tor, engine: bing_news, shortcut: bint, categories: [tor_news], timeout: 12.0, proxies: {"all://": "socks5h://127.0.0.1:9050"}}

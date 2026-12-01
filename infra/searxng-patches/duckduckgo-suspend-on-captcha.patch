@@ -1,0 +1,14 @@
+--- a/searx/engines/duckduckgo.py
++++ b/searx/engines/duckduckgo.py
+@@ -473,8 +473,9 @@
+     params = resp.search_params
+ 
+     if is_ddg_captcha(doc):
+-        # set suspend time to zero is OK --> ddg does not block the IP
+-        raise SearxEngineCaptchaException(suspended_time=0, message=f"CAPTCHA ({params['data'].get('kl')})")
++        # Local patch: rest DDG for suspended_times.SearxEngineCaptcha, since
++        # querying it while it challenges keeps the IP flagged.
++        raise SearxEngineCaptchaException(suspended_time=None, message=f"CAPTCHA ({params['data'].get('kl')})")
+ 
+     form = eval_xpath(doc, '//input[@name="vqd"]/..')
+ 

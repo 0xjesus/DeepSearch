@@ -1,0 +1,13 @@
+[Unit]
+Description=Tor client for SearXNG fallback egress
+After=network-online.target
+
+[Service]
+Environment=LD_LIBRARY_PATH=%h/.local/opt/tor-16.0/tor
+ExecStart=%h/.local/opt/tor-16.0/tor/tor -f %h/.config/tor-searx/torrc
+Restart=always
+RestartSec=10
+UMask=0077
+
+[Install]
+WantedBy=default.target

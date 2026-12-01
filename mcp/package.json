@@ -1,0 +1,15 @@
+{
+  "name": "deepsearch-protocol-tests",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0"
+  },
+  "scripts": {
+    "test": "node --test test/rust.test.mjs"
+  }
+}

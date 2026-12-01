@@ -1,0 +1,10 @@
+[Unit]
+Description=DeepSearch Rust external watchdog
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/deepsearch watchdog
+UMask=0077
+TimeoutStartSec=120
+NoNewPrivileges=yes
+PrivateTmp=yes

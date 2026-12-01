@@ -1,0 +1,25 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+providers.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+*.sqlite
+*.sqlite3
+*.db
+state/
+jobs/
+
+/target/
+
+# Salidas locales: reportes, notas y temporales (pueden tener datos personales)
+output/
+reports/
+research_notes/
+tmp/
+.worktrees/

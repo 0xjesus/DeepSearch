@@ -1,0 +1,14 @@
+pub mod accounting;
+pub mod api;
+pub mod config;
+pub mod engine;
+pub mod extraction;
+pub mod jobs;
+pub mod mcp;
+pub mod net;
+pub mod providers;
+pub mod public_web;
+pub mod report;
+pub mod research;
+mod searx_gate;
+pub mod watchdog;

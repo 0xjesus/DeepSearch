@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+		<key>SEARXNG_DISABLE_ETC_CONFIG</key>
+		<string>1</string>
+		<key>SEARXNG_SETTINGS_PATH</key>
+		<string>/Users/USUARIO/.config/searxng/searxng.yml</string>
+		<key>TMPDIR</key>
+		<string>/Users/USUARIO/.cache/searxng</string>
+	</dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>com.0xjesus.deepsearch.searxng</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/USUARIO/.local/share/searxng/venv/bin/gunicorn</string>
+		<string>--bind</string>
+		<string>127.0.0.1:8888</string>
+		<string>--workers</string>
+		<string>1</string>
+		<string>--threads</string>
+		<string>4</string>
+		<string>--timeout</string>
+		<string>60</string>
+		<string>searx.webapp:app</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/USUARIO/Library/Logs/deepsearch/searxng.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/USUARIO/Library/Logs/deepsearch/searxng.log</string>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>Umask</key>
+	<integer>63</integer>
+	<key>WorkingDirectory</key>
+	<string>/Users/USUARIO/.local/share/searxng/searxng-cccbc9e158b0ac3bb2158e9841a647a5bec57b57</string>
+</dict>
+</plist>

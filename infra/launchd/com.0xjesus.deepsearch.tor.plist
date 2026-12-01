@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>DYLD_LIBRARY_PATH</key>
+		<string>/Users/USUARIO/.local/opt/tor-16.0/tor</string>
+		<key>PATH</key>
+		<string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>com.0xjesus.deepsearch.tor</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/USUARIO/.local/opt/tor-16.0/tor/tor</string>
+		<string>-f</string>
+		<string>/Users/USUARIO/.config/tor-searx/torrc</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/USUARIO/Library/Logs/deepsearch/tor.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/USUARIO/Library/Logs/deepsearch/tor.log</string>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>Umask</key>
+	<integer>63</integer>
+</dict>
+</plist>

@@ -1,0 +1,4 @@
+SocksPort 127.0.0.1:9050
+DataDirectory /home/USUARIO/.local/share/tor-searx
+ClientOnly 1
+Log notice stdout

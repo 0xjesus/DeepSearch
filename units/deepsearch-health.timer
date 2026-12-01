@@ -1,0 +1,11 @@
+[Unit]
+Description=Revisa DeepSearch cada minuto; SearXNG cada 5m, proveedores cada 6h y acceso OpenAI cada 1h
+
+[Timer]
+OnBootSec=90
+OnUnitActiveSec=60
+AccuracySec=15
+Persistent=true
+
+[Install]
+WantedBy=timers.target
